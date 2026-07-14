@@ -1,0 +1,12 @@
+{
+  "name": "tarot",
+  "version": "1.0.0",
+  "description": "Gwelh-di-nees: a living tarot board read from your own Claude Code sessions. 22 custom-illustrated Major Arcana glow, pulse, or gray out based on the themes, emotions, and telemetry of your recent work — with a Spotify-Wrapped-style reading and a profile that tracks how you change.",
+  "author": {
+    "name": "Lev Markelov",
+    "email": "lev@levm.me"
+  },
+  "homepage": "https://github.com/lev-gpt/gwelh-di-nees",
+  "license": "MIT",
+  "keywords": ["tarot", "quantified-self", "sessions", "visualization", "fun", "reflection"]
+}

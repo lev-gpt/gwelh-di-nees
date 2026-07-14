@@ -1,0 +1,349 @@
+<title>The Cabinet of the Twenty-Two — A Visitor's Guide</title>
+<style>
+  :root {
+    --paper: #f0e7cf;
+    --paper-deep: #e6dab9;
+    --ink: #2e2b33;
+    --ink-soft: #5a5346;
+    --madder: #9e3b2d;
+    --indigo: #3a4878;
+    --gilt: #8a6a24;
+    --line: #cbbc94;
+    --plaque: #ece1c2;
+    --glow: rgba(158, 59, 45, 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14172b;
+      --paper-deep: #0f1222;
+      --ink: #e2d6b2;
+      --ink-soft: #a99f82;
+      --madder: #d0705a;
+      --indigo: #93a5dd;
+      --gilt: #c9a55c;
+      --line: #3a3e58;
+      --plaque: #191d33;
+      --glow: rgba(208, 112, 90, 0.45);
+    }
+  }
+  :root[data-theme="light"] {
+    --paper: #f0e7cf;
+    --paper-deep: #e6dab9;
+    --ink: #2e2b33;
+    --ink-soft: #5a5346;
+    --madder: #9e3b2d;
+    --indigo: #3a4878;
+    --gilt: #8a6a24;
+    --line: #cbbc94;
+    --plaque: #ece1c2;
+    --glow: rgba(158, 59, 45, 0.35);
+  }
+  :root[data-theme="dark"] {
+    --paper: #14172b;
+    --paper-deep: #0f1222;
+    --ink: #e2d6b2;
+    --ink-soft: #a99f82;
+    --madder: #d0705a;
+    --indigo: #93a5dd;
+    --gilt: #c9a55c;
+    --line: #3a3e58;
+    --plaque: #191d33;
+    --glow: rgba(208, 112, 90, 0.45);
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Georgia Pro", Georgia, serif;
+    line-height: 1.62;
+    margin: 0;
+  }
+  .pamphlet { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.4rem 5rem; }
+
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+    margin: 0 0 1.4rem;
+  }
+  header.masthead { text-align: center; border-top: 3px double var(--gilt); border-bottom: 3px double var(--gilt); padding: 2.2rem 0.5rem 2rem; }
+  .masthead .site { font-size: 0.8rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--madder); margin: 0 0 1rem; }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.1rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.12;
+    margin: 0 0 0.8rem;
+    text-wrap: balance;
+  }
+  .masthead .sub { font-style: italic; color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+
+  .ornament { text-align: center; color: var(--gilt); letter-spacing: 0.8em; padding-left: 0.8em; margin: 2.6rem 0; font-size: 0.9rem; }
+
+  blockquote.epigraph {
+    margin: 2.4rem auto; max-width: 34rem; text-align: center;
+    font-style: italic; font-size: 1.08rem; color: var(--ink-soft);
+  }
+  blockquote.epigraph footer { font-style: normal; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.7rem; color: var(--gilt); }
+
+  section { margin: 3.4rem 0; }
+  .room-label {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--madder); margin: 0 0 0.3rem;
+  }
+  h2 { font-size: 1.65rem; font-weight: 500; margin: 0 0 1.1rem; text-wrap: balance; }
+  h3 { font-size: 1.05rem; font-weight: 600; margin: 1.6rem 0 0.4rem; }
+  p { margin: 0 0 1rem; max-width: 65ch; }
+  .note { font-size: 0.88rem; color: var(--ink-soft); }
+  em { color: inherit; }
+  strong { color: var(--madder); font-weight: 600; }
+
+  /* demo strip */
+  .demo { display: flex; gap: 1.2rem; justify-content: center; align-items: stretch; flex-wrap: wrap; margin: 2rem 0 0.8rem; }
+  .demo figure { margin: 0; text-align: center; }
+  .demo .card {
+    width: 5.2rem; height: 8.4rem; border-radius: 6px;
+    border: 1.5px solid var(--gilt); background: var(--plaque);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    font-size: 1.6rem; color: var(--gilt); margin: 0 auto;
+  }
+  .demo .card .num { font-size: 0.7rem; letter-spacing: 0.18em; color: var(--ink-soft); }
+  .demo .lit { border-color: var(--madder); color: var(--madder); box-shadow: 0 0 18px var(--glow); animation: breathe 3.2s ease-in-out infinite; }
+  .demo .dormant { opacity: 0.38; filter: grayscale(0.8); }
+  .demo .shadow-card { transform: rotate(180deg); border-style: dashed; color: var(--indigo); }
+  .demo figcaption { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.7rem; }
+  @keyframes breathe { 0%, 100% { box-shadow: 0 0 10px var(--glow); } 50% { box-shadow: 0 0 26px var(--glow); } }
+  @media (prefers-reduced-motion: reduce) { .demo .lit { animation: none; } }
+
+  /* layers table */
+  .layers { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: 0.92rem; }
+  .layers th, .layers td { text-align: left; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .layers th { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--madder); font-weight: 500; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+
+  /* distortion plaques */
+  ol.distortions { padding-left: 0; margin: 1.6rem 0; list-style: none; counter-reset: plaque; display: flex; flex-direction: column; gap: 1rem; }
+  ol.distortions li { counter-increment: plaque; border: 1px solid var(--line); background: var(--plaque); padding: 0.9rem 1.1rem; position: relative; }
+  ol.distortions li::before {
+    content: counter(plaque, upper-roman);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.66rem; letter-spacing: 0.14em; color: var(--gilt);
+    display: block; margin-bottom: 0.3rem;
+  }
+  ol.distortions b { color: var(--madder); font-weight: 600; }
+  ol.distortions p { margin: 0; font-size: 0.92rem; }
+
+  /* bestiary */
+  .bestiary { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1rem; margin-top: 1.8rem; }
+  .plaque { border: 1px solid var(--line); background: var(--plaque); padding: 1rem 1.1rem 1.05rem; }
+  .plaque .head { display: flex; align-items: baseline; gap: 0.6rem; border-bottom: 1px solid var(--line); padding-bottom: 0.45rem; margin-bottom: 0.6rem; }
+  .plaque .numeral { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--madder); font-size: 0.78rem; letter-spacing: 0.1em; }
+  .plaque .name { font-size: 1.06rem; font-weight: 600; }
+  .plaque .epithet { font-style: italic; color: var(--ink-soft); font-size: 0.86rem; margin-left: auto; text-align: right; }
+  .plaque p { font-size: 0.88rem; margin: 0 0 0.45rem; }
+  .plaque .k { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gilt); display: block; margin-bottom: 0.1rem; }
+
+  footer.colophon { border-top: 3px double var(--gilt); margin-top: 4rem; padding-top: 1.6rem; font-size: 0.8rem; color: var(--ink-soft); text-align: center; }
+  footer.colophon p { margin: 0.3rem auto; max-width: 60ch; }
+  a { color: var(--indigo); }
+</style>
+
+<div class="pamphlet">
+  <p class="eyebrow">Exhibition pamphlet · First printing · July 2026</p>
+
+  <header class="masthead">
+    <p class="site">Gwelh-di-nees</p>
+    <h1>The Cabinet of the Twenty-Two</h1>
+    <p class="sub">A visitor's guide to a machine that reads a month of your working life and lights the cards that already know it</p>
+  </header>
+
+  <blockquote class="epigraph">
+    "…symbols with which one plays, as the unconscious seems to play with its contents."
+    <footer>C. G. Jung, on the tarot trumps — Visions Seminar, 1 March 1933</footer>
+  </blockquote>
+
+  <section>
+    <p class="room-label">Orientation</p>
+    <h2>How to read the board</h2>
+    <p>Before you stands a board of twenty-two cards — the Major Arcana. None of them were drawn. None of them were shuffled. Each card holds an intensity from 0 to 100, computed from the last month of your recorded working sessions: the words you typed, the hours you kept, the errors you weathered, the things you began and abandoned and finished.</p>
+    <div class="demo">
+      <figure>
+        <div class="card lit"><span>☉</span><span class="num">XIX</span></div>
+        <figcaption>Lit · archetype active</figcaption>
+      </figure>
+      <figure>
+        <div class="card dormant"><span>♜</span><span class="num">XVI</span></div>
+        <figcaption>Dormant · no evidence</figcaption>
+      </figure>
+      <figure>
+        <div class="card shadow-card"><span>☽</span><span class="num">XV</span></div>
+        <figcaption>Reversed · shadow mode</figcaption>
+      </figure>
+    </div>
+    <p>A glowing, breathing card is an archetype currently active in your working life. A gray card is dormant — and its darkness is as informative as any glow. A card rendered upside down has activated in its <em>shadow</em> mode: the same energy, expressed as its own distortion. Every glow is still earned by evidence — your own words, your own hours — but the board speaks in synthesis: touch a card and it tells you what it saw in you, not the citations. The receipts stay in the engine's ledger, off-stage. <strong>No evidence, no glow</strong> remains the house rule; you are simply not made to read the ledger yourself.</p>
+    <p class="note">The board is a mirror, not an oracle. It makes no predictions, diagnoses nothing, and can be argued with. Arguing with it is, in fact, the intended use.</p>
+  </section>
+
+  <p class="ornament">✶ ☾ ✶</p>
+
+  <section>
+    <p class="room-label">Room I</p>
+    <h2>The Mechanism</h2>
+    <p>A card cannot be summoned by a word. The engine's central law is the <strong>constellation gate</strong>: every card demands a co-occurrence of signals across four distinct layers of your logs, and a missing element leaves the card dark no matter how loudly one signal shouts. Saying "I'm stuck" does not light the Hanged Man. Being stuck, at low intensity, blocked by something outside yourself, walking away from sessions and accepting the wait — that lights the Hanged Man.</p>
+    <div class="table-wrap">
+    <table class="layers">
+      <tr><th>Topical</th><td>What the work <em>is</em> — beginnings, endings, decisions, crises, care, play. Read from your typed messages and each session's title.</td></tr>
+      <tr><th>Emotional</th><td>What your own words carry — 27 fine-grained emotions plus two continuous dimensions, <span class="mono">valence</span> (pleasant ↔ unpleasant) and <span class="mono">arousal</span> (calm ↔ activated). Only <em>your</em> messages are read; the assistant's replies carry no vote.</td></tr>
+      <tr><th>Behavioral</th><td>What the telemetry confesses — session hours, rhythm regularity, error rates, retry loops, walk-aways, abandonments. Nobody thinks of timestamps as emotional data. They are.</td></tr>
+      <tr><th>Trajectory</th><td>What only weeks can reveal — streaks, recurrences, dormancies broken, structures ending. Some cards are gated on history: <strong>the Star cannot light without a preceding storm.</strong></td></tr>
+    </table>
+    </div>
+    <p>Every signal is measured against <em>your own</em> trailing baseline, never an absolute scale — a late night only counts as withdrawal if late nights are unusual <em>for you</em>. Session scores then decay with a half-life of about seven days, so the board genuinely drifts with your month: last week glows brighter than last fortnight. Finally, cards converse — the Sun dims the Moon, the Devil and the Tower feed each other, and Temperance is only reachable on the far side of either.</p>
+  </section>
+
+  <section>
+    <p class="room-label">Room II</p>
+    <h2>The Lineage</h2>
+    <p>Honesty about origins, first: tarot began as a 15th-century Italian card game, <em>trionfi</em>. Its occult meanings were invented three centuries later, in the 1780s French occult revival, on the strength of an Egyptian fantasy that was wrong about everything. The cards' images are Renaissance allegory — which is precisely why they work here. They are not timeless cosmic truths; they are <em>culturally load-bearing pictures of human situations</em>, polished by six centuries of handling.</p>
+    <p>Jung's own engagement was brief but real. In a 1933 seminar he called the trumps "archetypal ideas, of a differentiated nature," and grouped tarot with the I&nbsp;Ching as methods for reading "the present constellation of the unconscious" — reading the <em>now</em>, not the future. The card-by-card psychology this board leans on was built after him, chiefly by Sallie Nichols (<em>Jung and Tarot</em>, 1980), who read the twenty-two trumps as one journey of individuation: seven cards of building an ego, seven of turning inward, seven of meeting the deep — and the Fool, numbered zero, free to enter anywhere. The journey is a spiral, not a line. The World hands back to the Fool.</p>
+    <p>This machine also has technological ancestors it salutes: Suzanne Treister's <em>HEXEN&nbsp;2.0</em>, which mapped the history of cybernetics onto a tarot deck by hand; <em>Sortilège</em> (alt.CHI 2020), which dealt statistical insights as a spread and recast the Major Arcana as epistemic warnings; and Golden Thread Tarot, which turned logged readings into a longitudinal mirror. To our knowledge, no one has pointed the deck at a developer's own session logs before. This cabinet is the first of its kind, which is exactly when a guidebook should be most careful.</p>
+  </section>
+
+  <section>
+    <p class="room-label">Room III</p>
+    <h2>The Instruments</h2>
+    <p>The reading apparatus is borrowed from working science. Your words are annotated with the <strong>GoEmotions</strong> taxonomy — twenty-seven emotions distilled by Google Research from 58,000 human-labeled conversations — plus the two-axis map psychologists call the circumplex: valence and arousal. The second axis is the quiet star of the whole machine. It is what separates <em>stressed-and-burning</em> (unpleasant, activated → the Tower, the Devil) from <em>flat-and-fogbound</em> (unpleasant, still → the Hanged Man, the Moon). Emotion words alone cannot make that distinction. Geometry can.</p>
+    <p>The telemetry layer stands on <strong>digital phenotyping</strong> — a young science with one robust headline: disrupted circadian rhythm is the most reproducible behavioral correlate of inner weather that passive data can offer. Studies of typing dynamics show that error and correction rates track mood with surprising fidelity; studies of issue trackers show that <em>arousal rises the longer a problem stays unresolved</em> — which is this board's best-supported signal, and the Devil's favorite meal. And research on developers specifically (the study of engineer happiness is a real field, with a literature) supplies the vocabulary the monthly summary actually estimates: flow, frustration, withdrawal, momentum.</p>
+    <p class="note">Each instrument's calibration is honest but modest: these are group-level correlations in the r&nbsp;≈&nbsp;0.3–0.5 range, meaningful over weeks of aggregation, meaningless as single-day verdicts. The board is tuned accordingly — it thinks in months, never in mornings.</p>
+  </section>
+
+  <p class="ornament">✶ ☉ ✶</p>
+
+  <section>
+    <p class="room-label">Room IV</p>
+    <h2>Known Distortions</h2>
+    <p>Every museum has a plaque it would rather not hang. This one hangs ten, by the exit, where they cannot be missed.</p>
+    <ol class="distortions">
+      <li><p><b>The cards measure nothing.</b> Every controlled test of tarot as a personality instrument has come back null; people cannot even pick their own readings out of a lineup. The archetype layer of this board is an <em>interpretive vocabulary</em> over real signals — a lens, never a ruler.</p></li>
+      <li><p><b>The Barnum effect.</b> Vague statements feel uncannily personal; that is how fortune-telling works, and roughly 75% of people rate generic descriptions as accurate. Countermeasure: every card must cite dated, specific, falsifiable evidence, name its own off-switch, and show which cards are <em>dark</em> and why.</p></li>
+      <li><p><b>This is an apophenia engine.</b> Its job is finding patterns, and it will find some that are noise. The confidence dial exists for this reason; low confidence renders dim, never bright.</p></li>
+      <li><p><b>The partial witness.</b> The board only sees the self that talks to a coding assistant. Your month contains loves, meals, weather, and silences it will never know. It reads a wedge of you and should never be allowed to speak as if it read the whole.</p></li>
+      <li><p><b>Jargon reads as violence.</b> In a developer's mouth, "kill the process," "fatal error," and "crash" are neutral. General-purpose sentiment tools reliably mistake them for distress; the annotator here is explicitly instructed otherwise, and still deserves suspicion.</p></li>
+      <li><p><b>The implicit-affect blind spot.</b> Language models detect stated feeling well and understated feeling poorly — the terse "well, that didn't work either" is systematically under-read. The telemetry channel exists precisely to catch what the words won't say. It catches some of it.</p></li>
+      <li><p><b>Crunch is not crisis.</b> A deadline sprint and an unraveling week can leave identical timestamps. The engine controls for workload context where it can; where it can't, the Hermit may light for what was merely a launch.</p></li>
+      <li><p><b>Overconfident labels.</b> Where human readers would disagree about a feeling, a model emits one confident answer. The board carries confidence scores because its annotator, left alone, would not.</p></li>
+      <li><p><b>Inherited perspective.</b> Emotion norms are cultural; the annotator learned someone's. And the deck's 1980s Jungian sources carry mid-century gender essentialism — this board reads Empress and Emperor as <em>energies</em> (nurture, structure), never as claims about persons.</p></li>
+      <li><p><b>The observer effect.</b> Knowing the board watches may change how you write to your assistant — and thereby what the board sees. A mirror hung in a workshop changes the workshop. There is no countermeasure. There is only knowing it.</p></li>
+    </ol>
+  </section>
+
+  <p class="ornament">☾ ✶ ☽</p>
+
+  <section>
+    <p class="room-label">The Gallery</p>
+    <h2>A Bestiary of the Twenty-Two</h2>
+    <p class="note">Each plaque gives the card's archetype, what genuinely summons it from your logs, and the shadow it casts when reversed. Psychology after Sallie Nichols; summoning conditions from this cabinet's own signature spec.</p>
+
+    <div class="bestiary">
+      <div class="plaque"><div class="head"><span class="numeral">0</span><span class="name">The Fool</span><span class="epithet">the leap</span></div>
+        <p><span class="k">Summoned by</span>Brand-new work begun in delight — first sessions in unfamiliar directories, curiosity and play in your words, many doors opened.</p>
+        <p><span class="k">Shadow</span>Ten beginnings, no returns: novelty as a way of never landing.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">I</span><span class="name">The Magician</span><span class="epithet">the will</span></div>
+        <p><span class="k">Summoned by</span>Clean making — high velocity, few errors, a thing conceived and shipped inside one arc.</p>
+        <p><span class="k">Shadow</span>The shortcut dressed as mastery: "just force it, skip the checks."</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">II</span><span class="name">The High Priestess</span><span class="epithet">the threshold</span></div>
+        <p><span class="k">Summoned by</span>Sessions that ask rather than build — thinking aloud, low arousal, themes incubating unacted.</p>
+        <p><span class="k">Shadow</span>Reflection that circles and never lands; the inner world as a place to hide.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">III</span><span class="name">The Empress</span><span class="epithet">the garden</span></div>
+        <p><span class="k">Summoned by</span>Care work — documentation for others, tending old code, warmth toward the people in the work.</p>
+        <p><span class="k">Shadow</span>Polishing the finished thing, unable to let it leave the nest.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">IV</span><span class="name">The Emperor</span><span class="epithet">the order</span></div>
+        <p><span class="k">Summoned by</span>Structure raised — infrastructure, standards, plans, and a steady daily rhythm to match.</p>
+        <p><span class="k">Shadow</span>Process devouring the shipping it was built to serve.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">V</span><span class="name">The Hierophant</span><span class="epithet">the doctrine</span></div>
+        <p><span class="k">Summoned by</span>Tradition honored — best practices sought, official guides followed with trust, knowledge passed on.</p>
+        <p><span class="k">Shadow</span>Convention obeyed amid confusion: the cargo cult.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">VI</span><span class="name">The Lovers</span><span class="epithet">the fork</span></div>
+        <p><span class="k">Summoned by</span>A true fork — two futures weighed in one breath, desire and dread in the same message.</p>
+        <p><span class="k">Shadow</span>The same choice reopened for the fifth session, still unmade.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">VII</span><span class="name">The Chariot</span><span class="epithet">the momentum</span></div>
+        <p><span class="k">Summoned by</span>The streak — consecutive resolved days, speed with joy in it, victories that show.</p>
+        <p><span class="k">Shadow</span>Speed rising while pleasure drains: motion as escape.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">VIII</span><span class="name">Strength</span><span class="epithet">the gentled lion</span></div>
+        <p><span class="k">Summoned by</span>Patience under provocation — errors mounting, tone steady, resolution earned without a raised voice.</p>
+        <p><span class="k">Shadow</span>The calm that never vents — and the delayed eruption it is saving up.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">IX</span><span class="name">The Hermit</span><span class="epithet">the lamp</span></div>
+        <p><span class="k">Summoned by</span>Withdrawal past your own norm — late nights, one project, few people, deep quiet.</p>
+        <p><span class="k">Shadow</span>Solitude that stops feeding: valence falling as the nights lengthen.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">X</span><span class="name">Wheel of Fortune</span><span class="epithet">the turning</span></div>
+        <p><span class="k">Summoned by</span>The week your project mix inverts for reasons that were never yours — reorgs, mandates, weather from above.</p>
+        <p><span class="k">Shadow</span>Powerlessness settling in as a habit of speech.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XI</span><span class="name">Justice</span><span class="epithet">the scales</span></div>
+        <p><span class="k">Summoned by</span>Owning it — post-mortems, tradeoffs weighed aloud, your own bug fixed by your own hand.</p>
+        <p><span class="k">Shadow</span>The verdict beyond proportion: "I always ruin this."</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XII</span><span class="name">The Hanged Man</span><span class="epithet">the suspension</span></div>
+        <p><span class="k">Summoned by</span>Blocked work accepted — waiting on the world, walking away mid-session, fog at low intensity.</p>
+        <p><span class="k">Shadow</span>Martyrdom performed; stagnation without the new angle it was meant to buy.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XIII</span><span class="name">Death</span><span class="epithet">the molt</span></div>
+        <p><span class="k">Summoned by</span>True endings — projects archived, systems migrated off, grief and relief in one breath.</p>
+        <p><span class="k">Shadow</span>The dead thing kept on life support, revived and re-buried, monthly.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XIV</span><span class="name">Temperance</span><span class="epithet">the blending</span></div>
+        <p><span class="k">Summoned by</span>Recovery after the storm — cleanup sessions, rhythm returning to baseline, contentment at low volume.</p>
+        <p><span class="k">Shadow</span>Over-correction: crunch, vanish, crunch.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XV</span><span class="name">The Devil</span><span class="epithet">the chain</span></div>
+        <p><span class="k">Summoned by</span>The loop — the same failing thing, night after night, arousal high, one more try.</p>
+        <p><span class="k">Shadow</span>Inverted here: naming the chain in your own words is the beginning of the key, and the board scores it as such.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XVI</span><span class="name">The Tower</span><span class="epithet">the lightning</span></div>
+        <p><span class="k">Summoned by</span>Sudden ruin — the crash, the lost work, arousal spiking clean off your baseline, a steady structure ending mid-sentence.</p>
+        <p><span class="k">Shadow</span>Shoring up the doomed thing while it visibly cracks.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XVII</span><span class="name">The Star</span><span class="epithet">the replenishment</span></div>
+        <p><span class="k">Summoned by</span>Hope with a prerequisite — this card cannot light without a storm behind it. Gratitude, relief, honest fresh starts on the ruins.</p>
+        <p><span class="k">Shadow</span>Positivity that skipped the processing: the bypass.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XVIII</span><span class="name">The Moon</span><span class="epithet">the fog</span></div>
+        <p><span class="k">Summoned by</span>Confusion without a hypothesis — the bug that makes no sense, questions circling in the dark hours, unease at low heat.</p>
+        <p><span class="k">Shadow</span>Confident wrongness: theory after theory, each struck down.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XIX</span><span class="name">The Sun</span><span class="epithet">the warmth</span></div>
+        <p><span class="k">Summoned by</span>Play and daylight — jokes in the transcript, wins shared, smooth sessions, love for the work itself.</p>
+        <p><span class="k">Shadow</span>Bright words over grinding telemetry: the smile over the grind.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XX</span><span class="name">Judgement</span><span class="epithet">the summons</span></div>
+        <p><span class="k">Summoned by</span>The long look back and the turn — dormant work revived with new intent, direction chosen with gravity.</p>
+        <p><span class="k">Shadow</span>The call heard, discussed at length, and left unanswered.</p></div>
+
+      <div class="plaque"><div class="head"><span class="numeral">XXI</span><span class="name">The World</span><span class="epithet">the circle</span></div>
+        <p><span class="k">Summoned by</span>A long arc closed — weeks of work shipped whole, pride carried with ease, the cycle acknowledged.</p>
+        <p><span class="k">Shadow</span>The summit followed by silence: refusing the spiral's turn back to zero.</p></div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <p>GWELH-DI-NEES · The Cabinet of the Twenty-Two · Guidebook, first printing</p>
+    <p>Card psychology after Sallie Nichols, <em>Jung and Tarot</em> (1980); measurement after GoEmotions, the affect circumplex, and the digital-phenotyping literature; humility after Santosa (2012), Blackmore (1983), and everyone who ever tested this properly.</p>
+    <p>This board predicts nothing, diagnoses nothing, and may be argued with at any time.</p>
+  </footer>
+</div>

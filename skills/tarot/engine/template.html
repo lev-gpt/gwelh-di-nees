@@ -1,0 +1,333 @@
+<title>Gwelh-di-nees — The Living Board</title>
+<style>
+  :root {
+    --felt: #0e332e;
+    --felt-deep: #082420;
+    --ivory: #efe6cd;
+    --ivory-dim: #cfc3a4;
+    --sepia: #4a4234;
+    --gilt: #d8b36a;
+    --gilt-soft: rgba(216, 179, 106, 0.55);
+    --madder: #c05a42;
+    --violet: #9d88e6;
+  }
+  html { background: var(--felt); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ivory);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.6;
+    background:
+      radial-gradient(ellipse 120% 90% at 50% -10%, rgba(220, 245, 235, 0.06), transparent 60%),
+      radial-gradient(ellipse 140% 120% at 50% 115%, var(--felt-deep) 30%, transparent 70%),
+      var(--felt);
+    overflow-x: hidden;
+  }
+  #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .star { position: absolute; color: var(--gilt-soft); animation: twinkle var(--dur, 4s) ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.15; } 50% { opacity: 0.75; } }
+
+  .table { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; padding: 3rem 1.4rem 4rem; }
+
+  header { text-align: center; margin-bottom: 2.8rem; }
+  .plaque-title { display: inline-block; border-top: 2px double var(--gilt); border-bottom: 2px double var(--gilt); padding: 0.9rem 2.4rem; }
+  h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; margin: 0; color: var(--gilt); }
+  .subtitle { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-dim); margin-top: 0.7rem; }
+
+  .kicker { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.66rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--madder); text-align: center; margin: 0 0 0.6rem; }
+  .persona { text-align: center; max-width: 44rem; margin: 0 auto 3.4rem; }
+  .persona h2 { font-size: clamp(1.7rem, 4.5vw, 2.6rem); font-weight: 500; font-style: italic; margin: 0 0 1rem; color: var(--ivory); text-wrap: balance; }
+  .persona p { font-size: 1.06rem; color: var(--ivory-dim); margin: 0; }
+
+  .ornament { text-align: center; color: var(--gilt); letter-spacing: 0.8em; padding-left: 0.8em; margin: 3rem 0; font-size: 0.85rem; }
+
+  /* the draw */
+  .draw { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; margin: 2.4rem 0 1rem; }
+  .draw-card { text-align: center; }
+  .draw-card .art { position: relative; width: min(15rem, 82%); margin: 0 auto 1.3rem; transform: rotate(var(--tilt)); transition: transform 0.4s cubic-bezier(0.2,0.9,0.3,1.2); }
+  .draw-card:hover .art { transform: rotate(0deg) translateY(-10px) scale(1.04); }
+  .draw-card .art img { width: 100%; border-radius: 10px; border: 2.5px solid rgba(239,230,205,0.85); display: block; box-sizing: border-box;
+    box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 46px 10px rgba(216,179,106,0.4); animation: breathe 4s ease-in-out infinite; }
+  .draw-card .roman { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.66rem; letter-spacing: 0.24em; color: var(--gilt); }
+  .draw-card h3 { font-size: 1.35rem; font-weight: 500; font-style: italic; margin: 0.25rem 0 0.7rem; text-wrap: balance; }
+  .draw-card p { font-size: 0.93rem; color: var(--ivory-dim); text-align: left; margin: 0; }
+  @keyframes breathe {
+    0%,100% { box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 34px 7px rgba(216,179,106,0.35); }
+    50% { box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 58px 14px rgba(216,179,106,0.5); }
+  }
+
+  /* crooked card */
+  .crooked { display: flex; gap: 2rem; align-items: center; max-width: 46rem; margin: 3.2rem auto 0; }
+  .crooked .art { flex: 0 0 9rem; transform: rotate(184deg); }
+  .crooked .art img { width: 100%; border-radius: 8px; border: 2px dashed rgba(157,136,230,0.8); display: block; box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55), 0 0 34px 7px rgba(157,136,230,0.35); }
+  .crooked .kicker { text-align: left; color: var(--violet); margin-bottom: 0.4rem; }
+  .crooked h3 { font-size: 1.3rem; font-style: italic; font-weight: 500; margin: 0 0 0.6rem; }
+  .crooked p { font-size: 0.93rem; color: var(--ivory-dim); margin: 0; }
+
+  /* the turning (diffs) */
+  .turning { max-width: 46rem; margin: 0 auto; }
+  .turning .change { border-left: 2px solid var(--gilt); padding: 0.3rem 0 0.3rem 1rem; margin: 1rem 0; }
+  .turning .change.down { border-color: var(--violet); }
+  .turning h3 { font-size: 1.05rem; font-style: italic; font-weight: 500; margin: 0 0 0.3rem; }
+  .turning p { font-size: 0.9rem; color: var(--ivory-dim); margin: 0; }
+
+  /* wrapped stats */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 54rem; margin: 0 auto; }
+  .stat { border: 1px solid rgba(216,179,106,0.35); background: rgba(8,36,32,0.55); padding: 1rem 1.1rem; text-align: center; }
+  .stat .label { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--madder); }
+  .stat .value { font-size: 1.5rem; font-weight: 500; margin: 0.3rem 0 0.2rem; color: var(--ivory); font-variant-numeric: tabular-nums; }
+  .stat .note { font-size: 0.76rem; color: var(--ivory-dim); font-style: italic; }
+
+  /* atlas */
+  .atlas-head { text-align: center; max-width: 40rem; margin: 0 auto 2rem; }
+  .atlas-head p { color: var(--ivory-dim); font-size: 0.9rem; margin: 0.4rem 0 0; }
+  .board { display: flex; flex-direction: column; gap: 1.4rem; }
+  .septenary { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; }
+  .fool-row { display: flex; justify-content: center; }
+  .fool-row .card-wrap { width: calc((100% - 6rem) / 7); }
+  .card-wrap { position: relative; }
+  .card {
+    position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 6px; cursor: pointer;
+    transform: rotate(var(--tilt, 0deg)) scale(var(--pop, 1));
+    transition: transform 0.3s cubic-bezier(0.2,0.9,0.3,1.2), box-shadow 0.3s ease, filter 0.3s ease;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.55), 0 0 calc(var(--glow) * 30px) calc(var(--glow) * 7px) rgba(216,179,106, calc(var(--glow) * 0.55));
+  }
+  .card img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; border: 2px solid rgba(239,230,205,0.7); box-sizing: border-box; }
+  .card .nameplate {
+    position: absolute; bottom: 4.5%; left: 50%; transform: translateX(-50%);
+    background: var(--ivory); color: var(--sepia); border: 1px solid rgba(74,66,52,0.6);
+    font-size: 0.5rem; letter-spacing: 0.13em; text-transform: uppercase; white-space: nowrap;
+    padding: 0.1rem 0.4rem; border-radius: 2px; max-width: 88%; overflow: hidden; text-overflow: ellipsis;
+  }
+  .card.dormant { filter: grayscale(0.95) brightness(0.42) sepia(0.2); }
+  .card.dim { filter: grayscale(0.55) brightness(0.68); }
+  .card.blazing { animation: atlasbreathe 3.4s ease-in-out infinite; }
+  @keyframes atlasbreathe {
+    0%,100% { box-shadow: 0 3px 10px rgba(0,0,0,0.55), 0 0 calc(var(--glow) * 24px) calc(var(--glow) * 5px) rgba(216,179,106, calc(var(--glow) * 0.45)); }
+    50% { box-shadow: 0 3px 10px rgba(0,0,0,0.55), 0 0 calc(var(--glow) * 42px) calc(var(--glow) * 10px) rgba(216,179,106, calc(var(--glow) * 0.65)); }
+  }
+  .card.shadowed { transform: rotate(calc(180deg + var(--tilt, 0deg))) scale(var(--pop, 1));
+    box-shadow: 0 3px 10px rgba(0,0,0,0.55), 0 0 calc(var(--glow) * 30px) calc(var(--glow) * 7px) rgba(157,136,230, calc(var(--glow) * 0.55)); }
+  .card.shadowed .nameplate { transform: translateX(-50%) rotate(180deg); }
+  .card-wrap:hover .card, .card-wrap:focus-within .card { transform: rotate(0deg) translateY(-14px) scale(calc(var(--pop, 1) * 1.42)); z-index: 40;
+    box-shadow: 0 24px 46px rgba(0,0,0,0.7), 0 0 calc(var(--glow) * 38px) calc(var(--glow) * 9px) rgba(216,179,106, calc(var(--glow) * 0.6)); filter: none; }
+  .card-wrap:hover .card.shadowed, .card-wrap:focus-within .card.shadowed { transform: rotate(180deg) translateY(14px) scale(calc(var(--pop, 1) * 1.42)); }
+  .card-wrap:hover { z-index: 40; }
+  .card:focus { outline: 2px solid var(--gilt); outline-offset: 3px; }
+
+  /* modal */
+  #scrim { position: fixed; inset: 0; background: rgba(4, 18, 16, 0.82); z-index: 90; display: none; }
+  #modal {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100;
+    width: min(44rem, 94vw); max-height: 88vh; overflow-y: auto;
+    background: var(--ivory); color: var(--sepia); border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8); display: none;
+    padding: 1.8rem; box-sizing: border-box;
+  }
+  #modal.open, #scrim.open { display: block; }
+  #modal .inner { display: flex; gap: 1.6rem; align-items: flex-start; }
+  #modal .m-art { flex: 0 0 11rem; }
+  #modal .m-art img { width: 100%; border-radius: 8px; border: 1px solid rgba(74,66,52,0.4); display: block; }
+  #modal .m-art.rev img { transform: rotate(180deg); }
+  #modal .roman { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.66rem; letter-spacing: 0.2em; color: var(--madder); }
+  #modal h2 { margin: 0.15rem 0 0.6rem; font-size: 1.6rem; font-weight: 500; }
+  #modal .meter { height: 5px; background: rgba(74,66,52,0.15); border-radius: 3px; margin: 0 0 1rem; overflow: hidden; }
+  #modal .meter i { display: block; height: 100%; background: linear-gradient(90deg, #c9a55c, var(--madder)); border-radius: 3px; }
+  #modal .reading { font-size: 0.98rem; line-height: 1.65; }
+  #modal .off { border-top: 1px solid rgba(74,66,52,0.25); margin-top: 1.1rem; padding-top: 0.7rem; font-size: 0.78rem; color: rgba(74,66,52,0.75); font-style: italic; }
+  #modal button { position: absolute; top: 0.7rem; right: 0.8rem; background: none; border: 1px solid rgba(74,66,52,0.4); color: var(--sepia); border-radius: 3px; font-size: 0.8rem; padding: 0.15rem 0.5rem; cursor: pointer; }
+
+  footer { text-align: center; margin-top: 3.2rem; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(239,230,205,0.45); }
+
+  @media (max-width: 860px) {
+    .draw { grid-template-columns: 1fr; gap: 2.6rem; }
+    .crooked { flex-direction: column; text-align: center; }
+    .crooked .kicker { text-align: center; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .septenary { grid-template-columns: repeat(4, 1fr); }
+    .fool-row .card-wrap { width: calc((100% - 3rem) / 4); }
+    #modal .inner { flex-direction: column; }
+    #modal .m-art { flex: none; width: 9rem; margin: 0 auto; }
+  }
+  @media (max-width: 520px) {
+    .septenary { grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+    .fool-row .card-wrap { width: calc((100% - 1.4rem) / 3); }
+    .stats { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.blazing, .star, .draw-card .art img { animation: none; }
+    .card, .card-wrap:hover .card, .draw-card .art { transition: none; }
+  }
+</style>
+
+<div id="stars"></div>
+<div class="table">
+  <header>
+    <div class="plaque-title">
+      <h1>Gwelh-di-nees</h1>
+      <div class="subtitle" id="subtitle"></div>
+    </div>
+  </header>
+
+  <section class="persona">
+    <p class="kicker">Your reading</p>
+    <h2 id="persona-title"></h2>
+    <p id="persona-body"></p>
+  </section>
+
+  <section>
+    <p class="kicker">The draw</p>
+    <div class="draw" id="draw"></div>
+    <div id="crooked-slot"></div>
+  </section>
+
+  <div id="turning-slot"></div>
+
+  <p class="ornament">✶ ☾ ✶</p>
+
+  <section>
+    <p class="kicker">The ledger of the fortnight</p>
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <p class="ornament">✶ ☉ ✶</p>
+
+  <section>
+    <div class="atlas-head">
+      <p class="kicker">The atlas of the twenty-two</p>
+      <p>The whole deck, lit by your last weeks. Touch any card — bright or dark — and it will tell you what it saw.</p>
+    </div>
+    <div class="board">
+      <div class="fool-row" id="row-fool"></div>
+      <div class="septenary" id="row-1"></div>
+      <div class="septenary" id="row-2"></div>
+      <div class="septenary" id="row-3"></div>
+    </div>
+  </section>
+
+  <footer>a mirror, not an oracle · it may be argued with at any time</footer>
+</div>
+
+<div id="scrim"></div>
+<aside id="modal" aria-live="polite">
+  <button id="close" aria-label="Close">✕</button>
+  <div class="inner" id="modal-body"></div>
+</aside>
+
+<script>
+  const BOARD = /*__BOARD_STATE__*/;
+  const ART = /*__CARD_IMAGES__*/;
+  const INSIGHTS = /*__INSIGHTS__*/;
+
+  const byId = {};
+  BOARD.cards.forEach(c => byId[c.id] = c);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("subtitle").textContent =
+    `a reading of your last ${BOARD.session_count} sessions · ${(BOARD.window.from||"").slice(0,10)} — ${(BOARD.window.to||"").slice(0,10)}`;
+  document.getElementById("persona-title").textContent = INSIGHTS.persona?.title || "";
+  document.getElementById("persona-body").textContent = INSIGHTS.persona?.body || "";
+
+  // the draw
+  const drawBox = document.getElementById("draw");
+  const tilts = ["-5deg", "1.5deg", "5deg"];
+  (INSIGHTS.draw || []).forEach((d, i) => {
+    const c = byId[d.card_id]; if (!c) return;
+    const el = document.createElement("div");
+    el.className = "draw-card";
+    el.innerHTML =
+      `<div class="art" style="--tilt:${tilts[i % 3]}"><img src="${ART[c.id]||""}" alt="${esc(c.name)}"></div>` +
+      `<div class="roman">${esc(c.roman)} · ${esc(c.name)}</div>` +
+      `<h3>${esc(d.heading)}</h3><p>${esc(d.body)}</p>`;
+    drawBox.appendChild(el);
+  });
+
+  // crooked card
+  if (INSIGHTS.crooked && byId[INSIGHTS.crooked.card_id]) {
+    const k = INSIGHTS.crooked, c = byId[k.card_id];
+    document.getElementById("crooked-slot").innerHTML =
+      `<div class="crooked">` +
+      `<div class="art"><img src="${ART[c.id]||""}" alt="${esc(c.name)} reversed"></div>` +
+      `<div><p class="kicker">The crooked card — ${esc(c.name)}, reversed</p>` +
+      `<h3>${esc(k.heading)}</h3><p>${esc(k.body)}</p></div></div>`;
+  }
+
+  // the turning (session-over-session diff)
+  if ((INSIGHTS.changes || []).length) {
+    const rows = INSIGHTS.changes.map(ch => {
+      const c = byId[ch.card_id];
+      return `<div class="change ${ch.direction === "waning" ? "down" : ""}">` +
+        `<h3>${esc(c ? c.name : ch.card_id)} — ${ch.direction === "waning" ? "waning ☾" : "rising ☀"}</h3>` +
+        `<p>${esc(ch.body)}</p></div>`;
+    }).join("");
+    document.getElementById("turning-slot").innerHTML =
+      `<p class="ornament">✶ ⟳ ✶</p><section class="turning"><p class="kicker">The turning — since your last reading</p>${rows}</section>`;
+  }
+
+  // stats
+  document.getElementById("stats").innerHTML = (INSIGHTS.stats || []).map(s =>
+    `<div class="stat"><div class="label">${esc(s.label)}</div><div class="value">${esc(s.value)}</div><div class="note">${esc(s.note)}</div></div>`
+  ).join("");
+
+  // atlas
+  const rows = { fool: document.getElementById("row-fool"), r1: document.getElementById("row-1"), r2: document.getElementById("row-2"), r3: document.getElementById("row-3") };
+  BOARD.cards.forEach((c, i) => {
+    const wrap = document.createElement("div");
+    wrap.className = "card-wrap";
+    const card = document.createElement("div");
+    card.className = "card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", `${c.name}, intensity ${c.intensity}`);
+    const glow = Math.max(0, (c.intensity - 20) / 80);
+    card.style.setProperty("--glow", glow.toFixed(2));
+    card.style.setProperty("--tilt", ((i * 7919) % 5 - 2) * 0.8 + "deg");
+    card.style.setProperty("--pop", (1 + glow * 0.12).toFixed(3));
+    if (c.intensity < 25) card.classList.add("dormant");
+    else if (c.intensity < 55) card.classList.add("dim");
+    else if (c.intensity >= 70 && !reduced) card.classList.add("blazing");
+    if (c.shadow) card.classList.add("shadowed");
+    card.innerHTML = `<img src="${ART[c.id]||""}" alt="${esc(c.name)} card art"><span class="nameplate">${esc(c.name)}</span>`;
+    card.addEventListener("click", () => openModal(c));
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(c); } });
+    wrap.appendChild(card);
+    if (c.id === "00-fool") rows.fool.appendChild(wrap);
+    else if (i <= 7) rows.r1.appendChild(wrap);
+    else if (i <= 14) rows.r2.appendChild(wrap);
+    else rows.r3.appendChild(wrap);
+  });
+
+  const modal = document.getElementById("modal"), scrim = document.getElementById("scrim");
+  function openModal(c) {
+    const reading = (INSIGHTS.atlas || {})[c.id] || "This card kept its counsel this fortnight.";
+    document.getElementById("modal-body").innerHTML =
+      `<div class="m-art ${c.shadow ? "rev" : ""}"><img src="${ART[c.id]||""}" alt="${esc(c.name)}"></div>` +
+      `<div><div class="roman">${esc(c.roman)}${c.shadow ? " · REVERSED" : ""}</div>` +
+      `<h2>${esc(c.name)}</h2>` +
+      `<div class="meter"><i style="width:${c.intensity}%"></i></div>` +
+      `<div class="reading">${esc(reading)}</div>` +
+      `<div class="off">What would change this card: ${esc(c.off_switch)}</div></div>`;
+    modal.classList.add("open"); scrim.classList.add("open");
+  }
+  function closeModal() { modal.classList.remove("open"); scrim.classList.remove("open"); }
+  document.getElementById("close").addEventListener("click", closeModal);
+  scrim.addEventListener("click", closeModal);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  // starfield
+  const starBox = document.getElementById("stars");
+  if (!reduced) {
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement("span");
+      s.className = "star";
+      s.textContent = i % 5 === 0 ? "✦" : "·";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.fontSize = 4 + Math.random() * 9 + "px";
+      s.style.setProperty("--dur", 2.5 + Math.random() * 5 + "s");
+      s.style.animationDelay = Math.random() * 4 + "s";
+      starBox.appendChild(s);
+    }
+  }
+</script>

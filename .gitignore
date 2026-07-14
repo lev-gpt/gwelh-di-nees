@@ -1,0 +1,6 @@
+# local reading data — private, never ship
+state/
+.remember/
+__pycache__/
+*.pyc
+.DS_Store

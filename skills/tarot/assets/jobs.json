@@ -1,0 +1,28 @@
+{
+  "style": "Antique tarot card illustration, muted watercolor over fine ink etching linework, aged ivory paper texture, desaturated palette of sepia, slate blue-grey and dusty umber with sparing brick-red accents, melancholic dark fairytale mood, no text",
+  "model": "nano_banana_pro",
+  "jobs": {
+    "00-fool": "ebcc7bab-5e4b-495c-a29c-72ff7d1ffab2",
+    "01-magician": "b25d8602-e11d-4382-a869-e3401ac6ea8d",
+    "02-high-priestess": "a73e18ab-19ff-4da3-beb9-60860a41e050",
+    "03-empress": "7e0d2d97-4cc1-40d7-ba50-44f94b77a1a6",
+    "04-emperor": "214469c9-06a4-4311-b851-983d8a6bff7a",
+    "05-hierophant": "c4a80031-9fb0-4437-b6d4-cde238ec4f11",
+    "06-lovers": "132c0a43-5743-413c-81e8-4c56a8612760",
+    "07-chariot": "0ce3be0d-e649-4868-890f-1812bc936179",
+    "08-strength": "35e6095d-2088-4ea7-be17-e3ac80c12f45",
+    "09-hermit": "72383aea-e362-4320-997a-4007f76f9d12",
+    "10-wheel": "884f0e56-e5f6-43ba-870c-77140c49eef7",
+    "11-justice": "8b11d078-0e71-4072-b47a-2b6890a1b116",
+    "12-hanged-man": "0f7d4687-5db4-40d0-b928-7457612e47d5",
+    "13-death": "e183b25e-a64e-4805-b6d9-90d259efdb1f",
+    "14-temperance": "40e25f16-db82-4a7b-b1c7-da5af0fe2d2f",
+    "15-devil": "7ff58a49-99ff-4570-b4aa-b29d69f181de",
+    "16-tower": "8226a755-749c-48f0-9114-ca50489de2ac",
+    "17-star": "edd945b9-e4b6-41f9-a4fa-d52578db91ed",
+    "18-moon": "7f06b8f2-adbb-4bc4-bced-8fa98c36378a",
+    "19-sun": "07587cdf-fc31-4e4e-b500-4ff092acf4ae",
+    "20-judgement": "60da9bd3-807e-4383-8724-bb7b30405d03",
+    "21-world": "bb05b3d2-24da-4c24-a823-4670094fe237"
+  }
+}
